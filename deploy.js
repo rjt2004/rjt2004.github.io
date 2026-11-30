@@ -63,8 +63,9 @@ try {
   console.log('\n==> [1/5] 同步远端最新源码（避免与另一台设备冲突）')
   git(['pull', '--rebase', '--autostash', REMOTE, 'main'])
 
-  console.log('\n==> [2/5] 优化图片')
+  console.log('\n==> [2/5] 优化图片与封面')
   runShell('node tools/optimize-images.js')
+  runShell('node tools/normalize-covers.js')
 
   console.log('\n==> [3/5] 清理并生成静态站点')
   runShell('npx hexo clean')

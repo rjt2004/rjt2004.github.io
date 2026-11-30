@@ -22,6 +22,7 @@ function runShell(cmd) {
 }
 
 runShell('node tools/optimize-images.js')
+runShell('node tools/normalize-covers.js')
 runShell('npx hexo clean')
 runShell('npx hexo generate')
 

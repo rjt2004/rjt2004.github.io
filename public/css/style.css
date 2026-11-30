@@ -5099,8 +5099,9 @@ figure.highlight .shrink-line:hover::before {
   width: 38%;
   background-image: var(--home-cover-bg);
   background-position: center;
-  background-size: cover;
+  background-size: contain;
   background-repeat: no-repeat;
+  background-color: #fff;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 38%, #000 68%);
   mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 38%, #000 68%);
   transform-origin: right center;
