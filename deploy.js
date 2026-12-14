@@ -3,8 +3,7 @@
 
 /*
  * 跨平台部署脚本（macOS / Windows 共用同一份逻辑）
- * 步骤：拉取远端最新 -> 优化图片 -> clean/generate -> 提交推送源码到 main -> 发布 public 到 gh-pages
- *
+ * 步骤：拉取远端最新 -> 优化图片与封面 -> clean/generate -> 提交推送源码到 main -> 发布 public 到 gh-pages
  * 用法：
  *   node deploy.js
  *   node deploy.js "new post"
@@ -61,7 +60,38 @@ function clearDirExceptGit(dir) {
 
 try {
   console.log('\n==> [1/5] 同步远端最新源码（避免与另一台设备冲突）')
-  git(['pull', '--rebase', '--autostash', REMOTE, 'main'])
+
+  // public/ 全是构建产物，第 [3/5] 步会 hexo clean + generate 整体重建。
+  // 本地残留的构建改动只会阻塞 pull 或与远端冲突，直接丢弃。
+  if (gitCapture(['status', '--porcelain', '--', 'public'])) {
+    console.log('检测到 public/ 的构建产物改动，已丢弃（随后会重新生成）')
+    git(['restore', '--source=HEAD', '--staged', '--worktree', '--', 'public'])
+  }
+
+  // 源码改动改用命名 stash 暂存，拉取成功后再恢复。
+  // 不再使用 git pull --autostash：中断后会留下无法辨认的 autostash 残留。
+  const stashMessage = `deploy-autostash ${timestamp()}`
+  const needStash = Boolean(gitCapture(['status', '--porcelain']))
+  if (needStash) {
+    console.log(`检测到未提交的源码改动，暂存为 "${stashMessage}"`)
+    git(['stash', 'push', '-u', '-m', stashMessage])
+  }
+
+  try {
+    git(['pull', '--rebase', REMOTE, 'main'])
+  } catch (err) {
+    if (needStash) {
+      console.error(`\n⚠️  源码改动仍保存在 stash："${stashMessage}"，解决冲突后执行 git stash pop 恢复`)
+    }
+    throw err
+  }
+
+  if (needStash) {
+    const popped = spawnSync('git', ['stash', 'pop'], { stdio: 'inherit', cwd: ROOT })
+    if (popped.status !== 0) {
+      throw new Error(`git stash pop 失败，改动仍在 stash："${stashMessage}"，请手动处理后再执行 git stash pop`)
+    }
+  }
 
   console.log('\n==> [2/5] 优化图片与封面')
   runShell('node tools/optimize-images.js')

@@ -125,8 +125,11 @@ node deploy.js
 部署脚本会自动执行：
 
 ```text
-git pull --rebase --autostash origin main   # 先同步另一台设备，避免 push 失败
-优化图片（tools/optimize-images.js，WebP + 800px）
+git restore -- public                       # 丢弃本地残留的构建产物
+git stash push -u（仅当有源码改动时）        # 暂存未提交的源码改动
+git pull --rebase origin main               # 先同步另一台设备，避免 push 失败
+git stash pop（仅当刚才暂存过）
+优化图片与封面（tools/optimize-images.js、tools/normalize-covers.js）
 hexo clean
 hexo generate
 git add -A

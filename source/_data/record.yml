@@ -255,3 +255,19 @@
    rating: 9
    link:
    text:
+
+ - type: drama
+   title: "可能的爱"
+   date: 2026-12-08
+   cover: ../images/record/可能的爱.webp
+   rating: 9.5
+   link:
+   text:
+
+ - type: music              
+   title: "Like You"                 
+   date: 2026-12-10               
+   cover: ../images/record/Like You.webp
+   rating: 8                 
+   link: "https://music.163.com/song?id=2022408751&uct2=U2FsdGVkX18MrtAWNplp9ZBf9QoJz3eDc0t5CSfQ3Co="
+   text: ""
