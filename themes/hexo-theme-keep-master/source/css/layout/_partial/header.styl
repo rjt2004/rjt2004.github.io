@@ -1143,16 +1143,12 @@ $mobile-menu-icon-wrap-margin = 0.4rem
     justify-self start
   }
 
-  .center.pc {
+  .center.primary-navigation {
     grid-column 2
     display flex
     align-items center
     justify-content center
     height 100%
-
-    +keep-tablet() {
-      display none
-    }
 
     .menu-list {
       display flex
@@ -1587,6 +1583,47 @@ $mobile-menu-icon-wrap-margin = 0.4rem
 
     .home-weather-metric-text {
       font-size 0.78rem
+    }
+  }
+}
+
+.header-wrapper .header-content .left .header-clock-mobile {
+  display none
+}
+
++keep-tablet() {
+  .header-wrapper .header-content {
+    grid-template-columns minmax(0, 1fr) auto minmax(0, 1fr)
+
+    .left .header-clock-mobile {
+      display flex
+      align-items center
+      white-space nowrap
+    }
+
+    .center.primary-navigation {
+      display flex !important
+
+      .menu-list {
+        gap clamp(0px, 1vw, 8px)
+        flex-wrap nowrap
+      }
+
+      .menu-item > a {
+        width clamp(34px, 10vw, 44px)
+        height 44px
+        justify-content center
+      }
+
+      .menu-icon {
+        display inline-block
+        margin 0
+      }
+    }
+
+    .right .mobile .menu-bar,
+    .right .mobile .search {
+      display none
     }
   }
 }

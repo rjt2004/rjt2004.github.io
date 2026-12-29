@@ -57,7 +57,10 @@ KEEP.initHeaderShrink = () => {
     },
 
     toggleHeaderDrawerShow() {
-      const domList = [this.windowMaskDom, document.querySelector('.menu-bar')]
+      const menuButton = document.querySelector('.menu-bar')
+      if (!menuButton || !this.windowMaskDom || !this.drawerMenuListDom) return
+
+      const domList = [this.windowMaskDom, menuButton]
 
       if (KEEP.theme_config?.pjax?.enable === true) {
         domList.push(...this.drawerMenuListDom.querySelectorAll('.not-sub-menu'))

@@ -14,8 +14,8 @@ menu:
 
 first_screen:
   enable: true        # Option values: true | false
-  background_img: /images/bg.svg
-  background_img_dark: /images/bg.svg
+  background_img: /images/lakeside.webp
+  background_img_dark: /images/lakeside-night.webp
   description: Keep writing and Keep loving.
   hitokoto: false     # Option values: true | false
 

@@ -2,63 +2,18 @@
 const { enable: sc_enable, links: sc_links } = theme?.social_contact || {}
 const avatar = theme?.base_info?.avatar || ''
 %>
-<div class="first-screen-container border-box flex-center fade-in-down-animation">
-    <%
-    const hw = theme?.home_widgets || {}
-    const hwHitokoto = hw.hitokoto !== false
-    const hwAnswerbook = hw.answerbook !== false
-    const answerbookData = (site.data && site.data.answerbook && Array.isArray(site.data.answerbook))
-      ? site.data.answerbook : ['保持开心就好了', '相信你的直觉', '答案就在眼前']
-    const hwDecider = (hw.decider === undefined || hw.decider === true || hw.decider.enable !== false)
-    const deciderQuestion = (hw.decider && hw.decider.question) || '今天吃什么？'
-    const deciderOptions = (hw.decider && Array.isArray(hw.decider.options) && hw.decider.options.length)
-      ? hw.decider.options : ['火锅', '烧烤', '日料', '麦当劳', '自己做']
-    %>
-
-    <% if (hwHitokoto) { %>
-        <div class="fs-bubble fs-bubble-hitokoto">
-            <i class="fas fa-quote-left fs-bubble-icon"></i>
-            <div class="fs-bubble-body">
-                <p class="fs-bubble-text">正在加载一言…</p>
-                <span class="fs-bubble-source"></span>
-            </div>
-            <button class="fs-bubble-refresh" type="button" aria-label="换一句" title="换一句"><i class="fas fa-sync-alt"></i></button>
-        </div>
-    <% } %>
-
-    <% if (hwAnswerbook) { %>
-        <div class="fs-bubble fs-bubble-answerbook">
-            <i class="fas fa-book-open fs-bubble-icon"></i>
-            <div class="fs-bubble-body">
-                <p class="fs-bubble-title">答案之书</p>
-                <p class="fs-bubble-question">默想你的问题，点击抽取答案</p>
-                <p class="fs-bubble-answer"></p>
-            </div>
-            <button class="fs-bubble-refresh" type="button" aria-label="抽答案" title="抽一个答案"><i class="fas fa-sync-alt"></i></button>
-        </div>
-        <script type="application/json" id="fs-answerbook-data"><%- JSON.stringify(answerbookData) %></script>
-    <% } %>
-
-    <% if (hwDecider) { %>
-        <div class="fs-bubble fs-bubble-decider">
-            <i class="fas fa-dice fs-bubble-icon"></i>
-            <div class="fs-bubble-body">
-                <p class="fs-bubble-decider-question"><%- deciderQuestion %></p>
-                <p class="fs-bubble-decider-result">点一下帮你决定</p>
-            </div>
-            <button class="fs-bubble-refresh" type="button" aria-label="帮我决定" title="帮我决定"><i class="fas fa-sync-alt"></i></button>
-        </div>
-        <script type="application/json" id="fs-decider-data"><%- JSON.stringify(deciderOptions) %></script>
-    <% } %>
-
-    <div class="first-screen-content border-box">
-        <div class="home-profile border-box">
-            <div class="home-profile-main border-box">
+<link rel="stylesheet" href="<%= url_for('css/lakeside.css') %>">
+<div class="first-screen-container lake-scene border-box">
+    <div class="lake-identity">
+        <div class="lake-profile">
+            <div class="lake-portrait">
                 <% if (avatar) { %>
-                    <img class="home-avatar" src="<%- url_for(avatar) %>" alt="<%- theme?.base_info?.author || theme?.base_info?.title || 'avatar' %>" width="136" height="136" fetchpriority="high" decoding="async">
+                    <img class="lake-avatar" src="<%- url_for(avatar) %>" alt="<%- theme?.base_info?.author || theme?.base_info?.title || 'avatar' %>" width="136" height="136" fetchpriority="high" decoding="async">
+
                 <% } %>
             </div>
 
+            <h1><%= theme.base_info.title %></h1>
             <% if (sc_enable === true) { %>
                 <div class="sc-icon-list border-box">
                     <!-- fontawesome icons -->

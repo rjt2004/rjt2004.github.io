@@ -1,11 +1,11 @@
 .page-container {
   width: 100%;
   height: auto;
-  background: var(--background-color-1) url("/images/bg.svg") center center/cover no-repeat;
+  background: var(--background-color-1) url("/images/lakeside.webp") center center/cover no-repeat;
   background-attachment: fixed;
 }
 .dark-mode .page-container {
-  background: var(--background-color-1) url("/images/bg.svg") center center/cover no-repeat;
+  background: var(--background-color-1) url("/images/lakeside-night.webp") center center/cover no-repeat;
   background-attachment: fixed;
 }
 .page-container.home-only {

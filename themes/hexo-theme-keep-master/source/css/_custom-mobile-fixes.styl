@@ -23,6 +23,7 @@
     width 100% !important
   }
 
+  .blog-container .blog-month-list,
   .record-wall-box .record-timeline-list {
     display flex !important
     flex-direction row !important
@@ -36,6 +37,14 @@
     -ms-overflow-style none
   }
 
+  .blog-container .blog-month-link {
+    flex 0 0 auto
+    min-width max-content
+    padding 0.42rem 0.6rem
+    white-space nowrap
+  }
+
+  .blog-container .blog-month-list::-webkit-scrollbar,
   .record-wall-box .record-timeline-list::-webkit-scrollbar {
     display none
   }

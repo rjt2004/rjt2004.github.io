@@ -307,9 +307,7 @@
   function tick() {
     var d = new Date();
     document.querySelectorAll('.header-clock-flip').forEach(function (el) { updateFlipClock(el, d); });
-    document.querySelectorAll('.header-clock-mobile-text').forEach(function (el) {
-      el.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
-    });
+
   }
 
   // ---------------- Init ----------------
