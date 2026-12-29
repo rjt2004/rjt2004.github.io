@@ -1587,43 +1587,130 @@ $mobile-menu-icon-wrap-margin = 0.4rem
   }
 }
 
+.header-wrapper .header-content {
+  --clock-height: 24px
+  --weather-size: 36px
+
+  .flip-card {
+    height var(--clock-height)
+    box-sizing border-box
+  }
+
+  .header-weather-pill,
+  .header-weather-mobile-button,
+  .header-clock-pill,
+  .header-clock-mobile-button {
+    display inline-flex
+    align-items center
+    justify-content center
+    min-height 44px
+  }
+
+  .header-weather-icon {
+    width var(--weather-size)
+    height var(--weather-size)
+    object-fit contain
+  }
+
+  +keep-tablet() {
+    --clock-height: 20px
+    --weather-size: 30px
+
+    .flip-card {
+      width 11px
+      min-width 0
+      padding 0
+      margin 0 1px
+      font-size 13px
+    }
+
+    .header-clock-mobile-button {
+      padding 0
+    }
+
+    .header-weather-mobile-button {
+      min-width 44px
+    }
+  }
+}
+
++keep-tablet() {
+  .header-wrapper .header-content {
+    grid-template-columns 1fr auto
+
+    .center.primary-navigation {
+      display none
+    }
+
+    .right {
+      grid-column 2
+      justify-self end
+
+      .mobile .menu-bar {
+        padding 0
+        border 0
+        background transparent
+        color inherit
+        cursor pointer
+      }
+    }
+  }
+}
+
 .header-wrapper .header-content .left .header-clock-mobile {
   display none
 }
 
 +keep-tablet() {
-  .header-wrapper .header-content {
-    grid-template-columns minmax(0, 1fr) auto minmax(0, 1fr)
+  .header-wrapper .header-content .left .header-clock-mobile {
+    display flex
+    align-items center
+  }
 
-    .left .header-clock-mobile {
+  .header-wrapper #mobile-navigation {
+    top 100%
+    right 0
+    left auto
+    width 56px
+    padding 4px 0
+    border-radius 0 0 0 10px
+    transform translateX(100%)
+    visibility hidden
+    transition transform .2s ease, visibility 0s linear .2s
+  }
+
+  .show-header-drawer .header-wrapper #mobile-navigation {
+    transform translateX(0)
+    visibility visible
+    transition-delay 0s
+  }
+
+  .header-wrapper #mobile-navigation .drawer-menu-list {
+    display flex
+    flex-flow column nowrap
+    align-items center
+    width 100%
+    justify-content center
+    gap 2px
+    padding 4px 0
+    margin 0 auto
+    height auto
+    min-height 0
+
+    .drawer-menu-item,
+    .drawer-menu-label,
+    .left-side {
       display flex
       align-items center
-      white-space nowrap
+      justify-content center
+      width 44px
+      height 44px
+      padding 0
+      margin 0
     }
 
-    .center.primary-navigation {
-      display flex !important
-
-      .menu-list {
-        gap clamp(0px, 1vw, 8px)
-        flex-wrap nowrap
-      }
-
-      .menu-item > a {
-        width clamp(34px, 10vw, 44px)
-        height 44px
-        justify-content center
-      }
-
-      .menu-icon {
-        display inline-block
-        margin 0
-      }
-    }
-
-    .right .mobile .menu-bar,
-    .right .mobile .search {
-      display none
+    .menu-icon-wrap {
+      margin 0
     }
   }
 }

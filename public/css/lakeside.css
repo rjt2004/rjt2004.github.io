@@ -18,10 +18,12 @@
 .lake-widgets summary { cursor: pointer; width: fit-content; margin-left: auto; padding: 6px; }
 .lake-scene .lake-widgets .fs-bubble { display: flex; position: relative; inset: auto; transform: none; margin: 6px 0; background: #304648f2; color: ivory; }
 .lake-widgets .fs-bubble::before { display: none; }
-@media (max-width: 600px) { .lake-scene { background-position: 67% center; } .lake-identity { left: 8%; } }
+@media (max-width: 600px) {  .lake-identity { left: 8%; } }
 
 
 /* Keep the QR tooltip content out of the icon centering grid. */
 .lake-profile .sc-icon-item[data-tooltip-img-name="qq"] { display: flex; align-items: center; justify-content: center; }
 .lake-profile .sc-icon-list { grid-column: 2; grid-row: 3; display: flex; align-items: center; margin: 0 0 0 calc((18px - var(--link-width)) / 2); }
 @media (max-width: 480px) { .lake-profile { --link-width: 34px; } .lake-profile .sc-icon-item, .lake-profile .sc-icon-item a { width: 34px; height: 38px; } }
+
+@media (max-width: 900px) { .lake-scene.first-screen-container { background-position: center center; } }
