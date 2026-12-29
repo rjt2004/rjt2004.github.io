@@ -303,7 +303,19 @@ C: 0.03/0.15 = 0.2
 
 &emsp;&emsp;验证的核心仍然是贪心与拒绝采样；其他方法多是在候选组织、接受单位或执行方式上做变化。判断方法是否无损要看它最终用的是哪种接受准则，以及拒绝后的残差修正是否覆盖完整词表。
 
+### 投机解码的发展
+
+&emsp;&emsp;把前面的方法放在一条线上，可以看到投机解码的三个演进方向：
+
+- **草稿模型：从独立模型到贴着目标模型的小模块。** 早期用同系列或独立小模型做草稿；后来 EAGLE、Medusa、MTP 等方法直接复用目标模型的特征、hidden state、embedding/LM head，草稿器越来越像目标模型的一部分。
+- **草稿组织：从一条线到树，再到块。** 最开始一次只验证一条草稿链（chain）；EAGLE-2/3、Medusa 等把多条共享前缀的候选组织成树（tree）；DFlash、DSpark 等块式方法一次生成一个草稿块（block），把并行粒度从“多个分支”推进到“整块并行”。
+- **验证方式：从逐个 token 决定到整块一起决定。** 逐 token 接受/拒绝适合链式草稿；树形验证用 tree attention 一次验证多个分支；块验证则一次评估整块，保留最长通过前缀。目标都是同样的草稿能多收下几个 token。
+
+<img src="投机解码（Speculative Decoding）/投机解码的发展.png" alt="投机解码的发展" style="width:100%; max-width:900px;">
+<div style="text-align:center; color:#888; font-size:0.9em; margin-top:0.4em;">图 11：投机解码的发展：草稿模型从独立模型走向目标模型内模块，草稿组织从链到树再到块，验证从逐 token 走向整块。</div>
+
 ### 参考内容
+#### 论文
 
 - Xia et al. *Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding.* ACL 2024 Findings. [arXiv:2401.07851](https://arxiv.org/abs/2401.07851)
 - Leviathan et al. *Fast Inference from Transformers via Speculative Decoding.* ICML 2023. [arXiv:2211.17192](https://arxiv.org/abs/2211.17192)
@@ -317,5 +329,8 @@ C: 0.03/0.15 = 0.2
 - Saxena. *Prompt Lookup Decoding.* [GitHub](https://github.com/apoorvumang/prompt-lookup-decoding)
 - Sun et al. *Block Verification Accelerates Speculative Decoding.* ICLR 2025. [arXiv:2403.10444](https://arxiv.org/abs/2403.10444)
 - He et al. *REST: Retrieval-Based Speculative Decoding.* NAACL 2024. [arXiv:2311.08252](https://arxiv.org/abs/2311.08252)
+#### 博客
 - gogongxt. *投机 01 · 算法总览：Medusa、EAGLE 与 MTP*. [https://gogongxt.com/posts/99587e5b](https://gogongxt.com/posts/99587e5b)
 - SpecInfer（推测解码/投机解码）论文解读 https://www.bilibili.com/video/BV1KZFYzXEtp/
+- 投机解码相关视频（Bilibili）：https://www.bilibili.com/video/BV1CvkDzzEq2
+- The Frontier of Lossless Verification in Speculative Decoding https://zhouyuxuanyx.github.io/2026/12/28/speculative-decoding-lossless-verification.html

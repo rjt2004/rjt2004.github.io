@@ -271,3 +271,11 @@
    rating: 8                 
    link: "https://music.163.com/song?id=2022408751&uct2=U2FsdGVkX18MrtAWNplp9ZBf9QoJz3eDc0t5CSfQ3Co="
    text: ""
+
+ - type: drama
+   title: "第二个信号"
+   date: 2026-12-29
+   cover: ../images/record/第二个信号.webp
+   rating: 9.5
+   link:
+   text: "八集不够看😭"
