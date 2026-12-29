@@ -1,0 +1,27 @@
+.lake-scene {
+  --portrait: clamp(82px, 9vw, 120px);
+  --profile-bottom: clamp(114px, 19vh, 180px);
+  isolation: isolate;
+  background-position: 64% center;
+}
+.lake-identity { position: absolute; left: clamp(24px, 10vw, 160px); bottom: var(--profile-bottom); }
+.lake-profile { --link-width: 40px; display: grid; grid-template-columns: auto auto; grid-template-rows: 1fr auto auto 1fr; row-gap: 0; align-items: center; column-gap: clamp(12px, 2vw, 30px); }
+.lake-portrait { grid-row: 1 / 5; position: relative; width: var(--portrait); height: var(--portrait); }
+.lake-avatar { width: 100%; height: 100%; border: 4px solid #f3dfb6; box-sizing: border-box; border-radius: 50%; object-fit: cover; }
+.lake-profile h1 { grid-column: 2; grid-row: 2; align-self: center; font: 400 clamp(36px, 4.6vw, 72px)/1.05 "Palatino Linotype", Palatino, "Book Antiqua", "Times New Roman", serif; letter-spacing: -0.025em; color: #fff0cf; margin: 0; text-shadow: 0 2px 8px #24344788; }
+.lake-profile .sc-icon-item, .lake-profile .sc-icon-item a { width: var(--link-width); height: 40px; display: grid; place-items: center; color: #f4e4c8; border-radius: 50%; }
+.lake-profile .sc-icon-item:is(:hover,:focus-within) { background: #f4e4c821; }
+.lake-profile .sc-icon-item i { font-size: 18px; line-height: 1; color: inherit; }
+.lake-profile .sc-icon-item svg { width: 18px; height: 18px; display: block; }
+.lake-profile .sc-icon-item svg path { fill: currentColor; }
+.lake-widgets { position: absolute; z-index: 4; right: 5%; bottom: 5%; color: ivory; }
+.lake-widgets summary { cursor: pointer; width: fit-content; margin-left: auto; padding: 6px; }
+.lake-scene .lake-widgets .fs-bubble { display: flex; position: relative; inset: auto; transform: none; margin: 6px 0; background: #304648f2; color: ivory; }
+.lake-widgets .fs-bubble::before { display: none; }
+@media (max-width: 600px) { .lake-scene { background-position: 67% center; } .lake-identity { left: 8%; } }
+
+
+/* Keep the QR tooltip content out of the icon centering grid. */
+.lake-profile .sc-icon-item[data-tooltip-img-name="qq"] { display: flex; align-items: center; justify-content: center; }
+.lake-profile .sc-icon-list { grid-column: 2; grid-row: 3; display: flex; align-items: center; margin: 0 0 0 calc((18px - var(--link-width)) / 2); }
+@media (max-width: 480px) { .lake-profile { --link-width: 34px; } .lake-profile .sc-icon-item, .lake-profile .sc-icon-item a { width: 34px; height: 38px; } }
